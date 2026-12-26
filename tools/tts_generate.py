@@ -60,6 +60,10 @@ def main():
     json.dump(jobs, open(jf, 'w', encoding='utf-8'), ensure_ascii=False)
     subprocess.run([PIPER, script, MODEL, jf], check=True)
     os.remove(script); os.remove(jf)
+    sys.path.insert(0, os.path.expanduser('~/Developer/apps/kartuli/tools'))
+    from trim_audio import trim_file                 # тишина по краям
+    for _, p in jobs:
+        trim_file(p)
 
     for t in texts:
         k = key(t)
